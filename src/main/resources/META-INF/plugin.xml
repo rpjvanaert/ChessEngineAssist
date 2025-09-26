@@ -1,0 +1,50 @@
+<idea-plugin>
+    <id>com.rpjvanaert.chessengineassist</id>
+    <name>Chess Engine Assist</name>
+    <version>1.0.0</version>
+    <vendor email="rpjvanaert@gmail.com" url="https://github.com/rpjvanaert">Ralf van Aert</vendor>
+
+    <description><![CDATA[
+        A tool for IntelliJ IDEA to assist in developing chess engines.
+        Features:
+        - FEN (Forsyth-Edwards Notation) string visualization
+        - FEN string editing and creation
+        - Chess board display for position validation
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <h2>Version 1.0.0</h2>
+        <ul>
+            <li>Initial release</li>
+            <li>FEN string viewer and editor</li>
+            <li>Chess board visualization</li>
+        </ul>
+    ]]></change-notes>
+
+    <!-- Minimum and maximum build of IntelliJ IDEA -->
+    <idea-version since-build="232" until-build="240.*"/>
+
+    <!-- Plugin dependencies -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Tool window for FEN editor -->
+        <toolWindow id="Chess FEN Editor" 
+                   secondary="true" 
+                   anchor="right" 
+                   factoryClass="com.rpjvanaert.chessengineassist.toolwindow.FenEditorToolWindowFactory"/>
+    </extensions>
+
+    <actions>
+        <!-- Menu actions -->
+        <group id="ChessEngineAssist.MenuGroup" text="Chess Engine" description="Chess engine development tools">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            
+            <action id="ChessEngineAssist.OpenFenEditor" 
+                   class="com.rpjvanaert.chessengineassist.actions.OpenFenEditorAction" 
+                   text="Open FEN Editor" 
+                   description="Open FEN string editor and visualizer">
+            </action>
+        </group>
+    </actions>
+</idea-plugin>
