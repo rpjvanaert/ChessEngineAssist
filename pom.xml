@@ -21,20 +21,6 @@
         <intellij.version>2023.2.5</intellij.version>
     </properties>
 
-    <repositories>
-        <repository>
-            <id>jetbrains</id>
-            <url>https://cache-redirector.jetbrains.com/intellij-dependencies</url>
-        </repository>
-    </repositories>
-
-    <pluginRepositories>
-        <pluginRepository>
-            <id>jetbrains-plugins</id>
-            <url>https://cache-redirector.jetbrains.com/plugins.jetbrains.com/maven</url>
-        </pluginRepository>
-    </pluginRepositories>
-
     <dependencies>        
         <!-- Test dependencies -->
         <dependency>
